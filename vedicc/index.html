@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guruvaidhiyanathan Gurumoorthy | Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFD700; 
+            --accent-red: #D32F2F;    
+            --glass-white: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #1a1a1a;
+            
+            --color-tamil: #D32F2F;
+            --color-telugu: #FF8C00;
+            --color-hindi: #008080;
+            --color-english: #4169E1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--primary-yellow); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+
+        .blob { position: fixed; width: 400px; height: 400px; background: var(--accent-red); filter: blur(120px); border-radius: 50%; z-index: -1; opacity: 0.25; }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; background: rgba(255, 215, 0, 0.8); backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border); border-radius: 50px;
+            padding: 15px 40px; display: flex; justify-content: space-between;
+            align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        nav .logo { font-weight: 700; color: var(--accent-red); font-size: 1.2rem; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent-red); }
+
+        .menu-toggle { display: none; color: var(--accent-red); font-size: 1.5rem; cursor: pointer; }
+
+        /* HERO SECTION */
+        section { padding: 100px 8%; position: relative; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; gap: 50px; padding-top: 120px; }
+        
+        .hero-img { 
+            flex: 1; 
+            position: relative;
+            display: flex;
+            align-items: flex-end; 
+            justify-content: center;
+            min-height: 500px;
+            background-image: url('images/gopuu.svg');
+            background-size: 130%;
+            background-repeat: no-repeat;
+            background-position: center -105px;
+            animation: revealUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-img img { 
+            height: 500px; width: auto;
+            display: block; 
+            z-index: 2;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+        }
+
+        @keyframes revealUp {
+            0% { opacity: 0; transform: translateY(80px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content { flex: 1.5; }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+
+        /* CARDS & GRIDS */
+        .glass-card {
+            background: var(--glass-white); backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); border-radius: 25px;
+            padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: all 0.4s ease; height: 100%;
+        }
+        .glass-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.4); }
+
+        .section-title { font-size: 2.5rem; color: var(--accent-red); margin-bottom: 40px; text-align: center; position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent-red); margin: 10px auto; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+
+        .btn-red {
+            background: var(--accent-red); color: white; padding: 14px 35px;
+            border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 600; border: none; cursor: pointer; transition: 0.3s;
+        }
+
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 20px; border: 5px solid white; overflow: hidden; margin-top: 20px; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* SKILLS */
+        .modern-skill-item { margin-bottom: 25px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+        .skill-track { width: 100%; height: 12px; background: rgba(0,0,0,0.1); border-radius: 20px; overflow: hidden; position: relative; }
+        .skill-fill { height: 100%; width: 0; border-radius: 20px; transition: width 2.5s cubic-bezier(0.1, 0.5, 0.2, 1); position: relative; }
+        .fill-tamil { background: linear-gradient(90deg, var(--color-tamil), #ed2727); }
+        .fill-telugu { background: linear-gradient(90deg, var(--color-telugu), #ed2727); }
+        .fill-hindi { background: linear-gradient(90deg, var(--color-hindi), #ed2727); }
+        .fill-english { background: linear-gradient(90deg, var(--color-english), #ed2727); }
+        .skill-fill::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 2s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        [data-aos="skill-bar-animate"].aos-animate .fill-tamil { width: 100%; }
+        [data-aos="skill-bar-animate"].aos-animate .fill-telugu { width: 90%; }
+        [data-aos="skill-bar-animate"].aos-animate .fill-hindi { width: 70%; }
+        [data-aos="skill-bar-animate"].aos-animate .fill-english { width: 70%; }
+
+        /* GALLERY */
+        .gallery-container { width: 100%; overflow: hidden; padding: 40px 0; }
+        .gallery-track { display: flex; width: calc(250px * 10); animation: scrollRightToLeft 25s linear infinite; }
+        .gallery-track:hover { animation-play-state: paused; }
+        @keyframes scrollRightToLeft { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-250px * 5)); } }
+        .gallery-item { flex: 0 0 230px; height: 300px; margin: 0 10px; border-radius: 15px; overflow: hidden; border: 4px solid white; transition: 0.5s ease; cursor: pointer; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .lightbox { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; backdrop-filter: blur(10px); }
+        .lightbox img { max-width: 90%; max-height: 85%; border-radius: 10px; border: 5px solid white; }
+        .lightbox .close { position: absolute; top: 30px; right: 40px; color: white; font-size: 40px; cursor: pointer; }
+
+        footer { background: #1a1a1a; color: white; padding: 40px 8%; text-align: center; }
+        .hindu-list { list-style: none; padding-left: 0; }
+        .hindu-list li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
+        .hindu-list i { color: var(--accent-red); margin-top: 5px; }
+
+        /* MOBILE RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 992px) {
+            nav { padding: 15px 25px; border-radius: 30px; width: 95%; }
+            .menu-toggle { display: block; }
+            nav ul { 
+                display: none; position: absolute; top: 80px; left: 0; width: 100%; 
+                background: var(--primary-yellow); flex-direction: column; padding: 20px; 
+                border-radius: 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            nav ul.active { display: flex; }
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 140px; gap: 40px; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-img { min-height: 350px; background-size: contain; background-position: center; }
+            .hero-img img { height: 350px; }
+            .hero-content .btn-red { width: 100%; justify-content: center; }
+            .hindu-list { columns: 1; }
+        }
+
+        @media (max-width: 600px) {
+            section { padding: 60px 5%; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-img img { height: 300px; }
+            .glass-card { padding: 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: 10%; right: 0;"></div>
+    <div class="blob" style="bottom: 10%; left: 0;"></div>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="">
+    </div>
+
+    <nav>
+        <div class="logo">SRI RUDHRAM</div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul id="nav-links">
+            <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#resume" onclick="toggleMenu()">Experience</a></li>
+            <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+            <li><a href="#video" onclick="toggleMenu()">Media</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content" data-aos="fade-right">
+            <h4>Hi, I'm Guruvaidhiyanathan</h4>
+            <h1><span style="color:var(--accent-red)">Gurumoorthy</span></h1>
+            <div class="glass-card">
+                <h3 style="margin-bottom: 15px;">Traditional Vedic Rituals with Authenticity and Devotion</h3>
+                <p>I am <strong>Guruvaidhyanathan Gurumoorthy</strong>, Come from <strong>Brahmin, Vedic & Astrology</strong> family and I am absolutely trained in <strong>Krishna Yajur Veda (Kramam)</strong>, currently serving at <strong>Sri Karpaga Vinayagar Temple, Pillaiyar Patti, Sivagangai District.</strong> With over a decade of dedication to Sanatana Dharma, I perform temple rituals, house ceremonies and Vedic chanting, with atmost sincerity and discipline.</p>
+            </div>
+            <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="tel:+919677166036" class="btn-red">
+                    <i class="fa fa-phone"></i> Book Now
+                </a>
+                <a href="https://wa.me/919677166036" target="_blank" class="btn-red" style="background: #25D366;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Me
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-img">
+            <img src="images/ved.svg" alt="Guruvaidhyanathan Gurumoorthy">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title" data-aos="fade-up">About Me</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <p>I Have Completed Krishna Yajur Veda (Kramam) at Kanchi Kamakoti Padasala, Kanchipuram. My spiritual journey has been blessed by the grace of Sri Sri Vijayendra Saraswathi Swamigal of Kanchi Kamakoti Peetam and Mysore Avadhootha Dattapeetham. with their blessings I have completed krishna yajur vada and I banged my certificate for the same flawlessly.</p>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2 class="section-title" data-aos="fade-up">Experience</h2>
+        <div class="grid">
+            <div class="glass-card" data-aos="fade-up">
+                <span style="background: var(--accent-red); color:white; padding: 2px 10px; border-radius: 5px;">2024-2025</span>
+                <h3 style="margin-top:10px;">Temple Adhyaapakar(vathiyar)</h3>
+                <p><strong>Sri Sidhi Vinayakar Temple</strong></p>
+                <p>Siva Veda Agama Padasala, Sri Karpaga Vinayagar Temple, Pillaiyarpati. Padasala Vadhiyar. <br> Temple Archagar.</p>
+            </div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <span style="background: var(--accent-red); color:white; padding: 2px 10px; border-radius: 5px;">2022-2024</span>
+                <h3 style="margin-top:10px;">Sri Shakthi Devastanam</h3>
+                <p>Maha Mari Amman Temple, Bukit Rotan, Malaysia. <br>Temple Archagar</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;" data-aos="fade-up">Global Work Experience</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <p><strong>Kumbhabishekam, Mandala Pooja and Veda Parayanam at:</strong></p>
+            <ul class="hindu-list" style="margin-top: 15px; columns: 2;">
+                <li><i class="fas fa-om"></i> Arulmigu sri ramalingeshwarar temple, bangsar, KL</li>
+                <li><i class="fas fa-om"></i> Arulmigu sri sithi vinayagar temple, petaling jaya</li>
+                <li><i class="fas fa-om"></i> Arulmigu sri Thandayuthapani Temple, sentul</li>
+                <li><i class="fas fa-om"></i> Arulmigu sri Thandayuthapani Temple, penang</li>
+                <li><i class="fas fa-om"></i> Arulmigu sri sivan temple, singapore</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;" data-aos="fade-up">Professional Reference</h2>
+        <div class="grid">
+            <div class="glass-card" data-aos="fade-up">
+                <h3>Dr. K. Sivasri Pichai Gurukkal</h3>
+                <p>Vikas Ratna, Sivachariyar. <br>Founder: Veda Siva Agama Padasala, Pillaiyar Patti.</p>
+            </div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <h3>Muthukumaraswamy Gurukal</h3>
+                <p>Chief Priest, Sri Shakthi Devastanam, <br>Bukit Rotan, Malaysia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title" data-aos="fade-up">Services Provided</h2>
+        <div class="grid">
+            <div class="glass-card" data-aos="zoom-in">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fa fa-home" style="color:var(--accent-red); font-size: 2.5rem;"></i>
+                    <h3 style="margin: 0;">At Home</h3>
+                </div>
+                <p>I perform all types of sacred Vedic rituals at your residence with strict adherence to tradition:</p>
+                <ul class="hindu-list" style="margin-top: 15px; font-size: 0.95rem;">
+                    <li><i class="fas fa-om"></i> Grihapravesham (House Warming)</li>
+                    <li><i class="fas fa-om"></i> Ayushya Homam & Mrityunjaya Homam</li>
+                    <li><i class="fas fa-om"></i> Satyanarayana Pooja</li>
+                    <li><i class="fas fa-om"></i> Sudarshana & Navagraha Shanti Homam</li>
+                    <li><i class="fas fa-om"></i> Tarpanam & Pitru Karyams (Ancestral Rituals)</li>
+                </ul>
+            </div>
+
+            <div class="glass-card" data-aos="zoom-in" data-aos-delay="100">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fa fa-synagogue" style="color:var(--accent-red); font-size: 2.5rem;"></i>
+                    <h3 style="margin: 0;">At Temple</h3>
+                </div>
+                <p>Specialized services for temple sanctification and daily religious administration:</p>
+                <ul class="hindu-list" style="margin-top: 15px; font-size: 0.95rem;">
+                    <li><i class="fas fa-om"></i> Temple Archagar (Priestly) Services</li>
+                    <li><i class="fas fa-om"></i> Kumbhabishekam & Mandala Pooja</li>
+                    <li><i class="fas fa-om"></i> Specialized Deity Alankaram</li>
+                    <li><i class="fas fa-om"></i> Veda Parayanam for Utsavams & Festivals</li>
+                    <li><i class="fas fa-om"></i> Temple Ritual Consulting</li>
+                </ul>
+            </div>
+
+            <div class="glass-card" data-aos="zoom-in" data-aos-delay="200">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fa fa-book-open" style="color:var(--accent-red); font-size: 2.5rem;"></i>
+                    <h3 style="margin: 0;">Veda Classes</h3>
+                </div>
+                <p>Spreading the light of Vedic knowledge through structured teaching sessions:</p>
+                <ul class="hindu-list" style="margin-top: 15px; font-size: 0.95rem;">
+                    <li><i class="fas fa-om"></i> Krishna Yajur Veda (Basic to Advanced)</li>
+                    <li><i class="fas fa-om"></i> Sri Rudram & Chamakam Chanting</li>
+                    <li><i class="fas fa-om"></i> Veda Chanting for Children (Samskara)</li>
+                    <li><i class="fas fa-om"></i> Adult Vedic Learning Programs</li>
+                    <li><i class="fas fa-om"></i> Proper Pronunciation (Svara) Training</li>
+                </ul>
+            </div>
+
+            <div class="glass-card" data-aos="zoom-in" data-aos-delay="300">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fa fa-dharmachakra" style="color:var(--accent-red); font-size: 2.5rem;"></i>
+                    <h3 style="margin: 0;">Astrology</h3>
+                </div>
+                <p>Guiding your life decisions through the ancient wisdom of Jyothishyam:</p>
+                <ul class="hindu-list" style="margin-top: 15px; font-size: 0.95rem;">
+                    <li><i class="fas fa-om"></i> Selection of Auspicious Muhurthams</li>
+                    <li><i class="fas fa-om"></i> Horoscope Matching for Marriage</li>
+                    <li><i class="fas fa-om"></i> Parihara Homam Suggestions</li>
+                    <li><i class="fas fa-om"></i> Birth Chart Analysis & Consultations</li>
+                    <li><i class="fas fa-om"></i> Dosha Nivarthi Ritual Planning</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="video">
+        <h2 class="section-title" data-aos="fade-up">Videos & Linguistic Skills</h2>
+        <div class="grid-2">
+            <div class="glass-card" data-aos="fade-right">
+                <h3>My YouTube Channel</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/wOX_8EBGRDw" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <a href="https://www.youtube.com/@rv.gurumoorthy_iyer1975" class="btn-red" style="margin-top: 20px;">View Channel</a>
+            </div>
+            
+            <div class="glass-card" data-aos="skill-bar-animate">
+                <h3>Linguistic Proficiency</h3>
+                <div class="modern-skill-item">
+                    <div class="skill-header"><span>Tamil</span><span>100%</span></div>
+                    <div class="skill-track"><div class="skill-fill fill-tamil"></div></div>
+                </div>
+                <div class="modern-skill-item">
+                    <div class="skill-header"><span>Telugu</span><span>90%</span></div>
+                    <div class="skill-track"><div class="skill-fill fill-telugu"></div></div>
+                </div>
+                <div class="modern-skill-item">
+                    <div class="skill-header"><span>Hindi</span><span>70%</span></div>
+                    <div class="skill-track"><div class="skill-fill fill-hindi"></div></div>
+                </div>
+                <div class="modern-skill-item">
+                    <div class="skill-header"><span>English</span><span>70%</span></div>
+                    <div class="skill-track"><div class="skill-fill fill-english"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 60px;" data-aos="fade-up">Gallery</h2>
+        <div class="gallery-container">
+            <div class="gallery-track">
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-7.36.56-AM-e1751982647795.jpeg"></div>
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-7.36.55-AM-e1751982677890.jpeg"></div>
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-7.36.56-AM-1.jpeg"></div>
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-7.36.57-AM-1.jpeg"></div>
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-13-at-5.55.28-PM-e1752409592822.jpeg"></div>
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-7.36.56-AM-e1751982647795.jpeg"></div>
+                <div class="gallery-item" onclick="openLightbox(this)"><img src="https://kalamtechnologies.com/resumesite/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-07-at-7.36.55-AM-e1751982677890.jpeg"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" data-aos="fade-up">Contact Me</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <i class="fa fa-map-marker-alt" style="color:var(--accent-red)"></i>
+                <h3>Work Place</h3>
+                <p>Archagar & Veda Vadhiyar,<br>Sri Karpaga Vinayagar Temple,<br>Pillaiyaarpatti, Sivagankai district,<br>Tamil Nadu. 630207.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fa fa-home" style="color:var(--accent-red)"></i>
+                <h3>Residence</h3>
+                <p>S/o R.V.Gurumoorthy Iyer,<br>26, Bangaru Ammal Nagar, Valarpuram Post, Kanchipuram District, Tamilnadu. 602105.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fa fa-phone" style="color:var(--accent-red)"></i>
+                <h3>Get In Touch</h3>
+                <p>+91-9677166036<br>+91-9789855059<br>saravanaarupesh@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Created for Guruvaidhiyanathan Gurumoorthy</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        function toggleMenu() {
+            const nav = document.getElementById('nav-links');
+            if (window.innerWidth <= 992) {
+                nav.classList.toggle('active');
+            }
+        }
+
+        function openLightbox(element) {
+            document.getElementById('lightbox-img').src = element.querySelector('img').src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
